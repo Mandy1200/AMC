@@ -1,0 +1,32 @@
+const int outputPin = 13; // Uses the built-in LED on Pin 13
+
+void setup() {
+  pinMode(outputPin, OUTPUT);
+  Serial.begin(9600); // Start serial communication at 9600 baud
+  
+  Serial.println("Enter '1' to turn ON, '0' to turn OFF:");
+}
+
+void loop() {
+  // Check if data is available in the Serial Monitor
+  if (Serial.available() > 0) {
+    char input = Serial.read(); // Read the incoming character
+
+    // Ignore newline and carriage return characters sent by pressing Enter
+    if (input == '\n' || input == '\r') {
+      return; 
+    }
+
+    if (input == '1') {
+      digitalWrite(outputPin, HIGH);
+      Serial.println("Status: ON");
+    } 
+    else if (input == '0') {
+      digitalWrite(outputPin, LOW);
+      Serial.println("Status: OFF");
+    } 
+    else {
+      Serial.println("Invalid input! Please enter only 1 or 0.");
+    }
+  }
+}
